@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300">
+  <defs>
+    <style>
+      .font { font-family: 'Noto Sans KR', 'Pretendard', 'Malgun Gothic', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace; }
+    </style>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="300" rx="16" fill="#f8fafc"/>
+  <text x="450" y="36" text-anchor="middle" class="font" font-size="20" font-weight="700" fill="#0f172a">Pydantic 4단계 데이터 검문소</text>
+
+  <!-- Step 1 -->
+  <g filter="url(#shadow)">
+    <rect x="26" y="66" width="190" height="196" rx="12" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+    <rect x="26" y="66" width="190" height="38" rx="12" fill="#4f46e5"/>
+    <rect x="26" y="90" width="190" height="14" fill="#4f46e5"/>
+  </g>
+  <text x="121" y="91" text-anchor="middle" class="font" font-size="14" font-weight="700" fill="#ffffff">1단계: BaseModel</text>
+  <text x="121" y="128" text-anchor="middle" class="font" font-size="13" font-weight="700" fill="#3730a3">기본 타입 검사</text>
+  <text x="121" y="154" text-anchor="middle" class="mono" font-size="12" fill="#1e293b">age: int</text>
+  <rect x="40" y="174" width="162" height="72" rx="8" fill="#fef2f2"/>
+  <text x="121" y="196" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#b91c1c">차단 예시</text>
+  <text x="121" y="218" text-anchor="middle" class="mono" font-size="11.5" fill="#7f1d1d">age="스무살" ❌</text>
+  <text x="121" y="236" text-anchor="middle" class="font" font-size="11" fill="#991b1b">(문자열 차단!)</text>
+
+  <path d="M 220 164 L 244 164" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Step 2 -->
+  <g filter="url(#shadow)">
+    <rect x="250" y="66" width="190" height="196" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+    <rect x="250" y="66" width="190" height="38" rx="12" fill="#0d9488"/>
+    <rect x="250" y="90" width="190" height="14" fill="#0d9488"/>
+  </g>
+  <text x="345" y="91" text-anchor="middle" class="font" font-size="14" font-weight="700" fill="#ffffff">2단계: Field</text>
+  <text x="345" y="128" text-anchor="middle" class="font" font-size="13" font-weight="700" fill="#0f766e">범위 · 길이 제한</text>
+  <text x="345" y="154" text-anchor="middle" class="mono" font-size="12" fill="#1e293b">ge=1, le=100</text>
+  <rect x="264" y="174" width="162" height="72" rx="8" fill="#fef2f2"/>
+  <text x="345" y="196" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#b91c1c">차단 예시</text>
+  <text x="345" y="218" text-anchor="middle" class="mono" font-size="11.5" fill="#7f1d1d">age=-100 ❌</text>
+  <text x="345" y="236" text-anchor="middle" class="font" font-size="11" fill="#991b1b">이름 30글자 ❌</text>
+
+  <path d="M 444 164 L 468 164" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Step 3 -->
+  <g filter="url(#shadow)">
+    <rect x="474" y="66" width="190" height="196" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+    <rect x="474" y="66" width="190" height="38" rx="12" fill="#0284c7"/>
+    <rect x="474" y="90" width="190" height="14" fill="#0284c7"/>
+  </g>
+  <text x="569" y="91" text-anchor="middle" class="font" font-size="14" font-weight="700" fill="#ffffff">3단계: typing</text>
+  <text x="569" y="128" text-anchor="middle" class="font" font-size="13" font-weight="700" fill="#0369a1">선택지 · 리스트 타입</text>
+  <text x="569" y="154" text-anchor="middle" class="mono" font-size="11.5" fill="#1e293b">Literal, List[str]</text>
+  <rect x="488" y="174" width="162" height="72" rx="8" fill="#fef2f2"/>
+  <text x="569" y="196" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#b91c1c">차단 예시</text>
+  <text x="569" y="218" text-anchor="middle" class="mono" font-size="11.5" fill="#7f1d1d">sex="포크레인" ❌</text>
+  <text x="569" y="236" text-anchor="middle" class="mono" font-size="11" fill="#991b1b">hobby=[1, 2, 3] ❌</text>
+
+  <path d="M 668 164 L 692 164" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Step 4 -->
+  <g filter="url(#shadow)">
+    <rect x="698" y="66" width="176" height="196" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+    <rect x="698" y="66" width="176" height="38" rx="12" fill="#d97706"/>
+    <rect x="698" y="90" width="176" height="14" fill="#d97706"/>
+  </g>
+  <text x="786" y="91" text-anchor="middle" class="font" font-size="14" font-weight="700" fill="#ffffff">4단계: Validator</text>
+  <text x="786" y="128" text-anchor="middle" class="font" font-size="13" font-weight="700" fill="#b45309">나만의 커스텀 규칙</text>
+  <text x="786" y="154" text-anchor="middle" class="mono" font-size="11" fill="#1e293b">field / model_validator</text>
+  <rect x="710" y="174" width="152" height="72" rx="8" fill="#fef2f2"/>
+  <text x="786" y="196" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#b91c1c">차단 예시</text>
+  <text x="786" y="218" text-anchor="middle" class="mono" font-size="11.5" fill="#7f1d1d">name="홍 길동" ❌</text>
+  <text x="786" y="236" text-anchor="middle" class="font" font-size="11" fill="#991b1b">17살 + 음주 ❌</text>
+</svg>
