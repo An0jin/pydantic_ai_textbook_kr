@@ -18,6 +18,6 @@ __pycache__/
 !*.md
 !**/*.md
 !**/*.ipynb
-!**/*.svg
+!**/*.jpg
 !.gitignore
 !.env.example
