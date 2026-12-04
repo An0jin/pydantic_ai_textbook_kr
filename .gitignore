@@ -6,11 +6,11 @@
 
 # 3) 단, 가상환경·캐시 폴더는 탐색도 금지 (속도 + 용량 방지)
 .venv/
-1.pydantic/bin/
-1.pydantic/lib/
-1.pydantic/lib64/
-1.pydantic/include/
-1.pydantic/share/
+*/bin/
+*/lib/
+*/lib64/
+*/include/
+*/share/
 .ipynb_checkpoints/
 __pycache__/
 
@@ -19,5 +19,7 @@ __pycache__/
 !**/*.md
 !**/*.ipynb
 !**/*.jpg
+!**/*.pdf
+!**/docker-compose.yml
 !.gitignore
 !.env.example
