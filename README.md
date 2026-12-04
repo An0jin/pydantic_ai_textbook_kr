@@ -24,9 +24,10 @@
 | 순서 | 노트북 | 핵심 내용 |
 | :---: | :--- | :--- |
 | **1** | [`1.자료가 필요한 이유.ipynb`](2.Rag/1.%EC%9E%90%EB%A3%8C%EA%B0%80%20%ED%95%84%EC%9A%94%ED%95%9C%20%EC%9D%B4%EC%9C%A0.ipynb) | 웹 검색(`WebSearch`)만의 한계, `BinaryContent`로 시험지 PDF 직접 첨부(`@field_validator` 수식 검증), 매번 재업로드하는 불편함·속도·용량 한계 체감 |
-| **2** | *(제작 예정)* DB · SQL 기초 & 파이썬 연결 | 파이썬 변수·엑셀 vs DB 개념(`Table`·`Row`·`Column`), Docker 실행, `%%sql` 필수 문법(`CREATE TABLE`, `INSERT`, `SELECT`, `WHERE`, `TRUNCATE`), 파이썬 `psycopg`로 DB 연결·조회하기 |
-| **3** | *(제작 예정)* 임베딩과 `pgvector` 검색 | `gemini-embedding-2` 임베딩, `vector(768)` 컬럼, `<=>` 코사인 거리 검색, PDF 청킹 및 메타데이터 필터 결합 |
-| **4** | *(제작 예정)* `pgvector` RAG 챗봇 완성 | `deps_type` + `@agent.tool`로 DB에서 필요한 조각만 꺼내 답하는 환각 방지 RAG 챗봇 |
+| **2** | *(제작 예정)* DB · Docker(`pgvector`) & `%%sql` 기초 | 파이썬 변수·엑셀 vs DB 개념(`Table`·`Row`·`Column`), Docker로 `pgvector/pgvector` 실행, `%%sql`로 표를 직접 보며 배우는 필수 SQL |
+| **3** | *(제작 예정)* 파이썬과 DB 연결 (`psycopg`) | 파이썬 함수 안에서 DB를 다루는 법 (`psycopg.connect`, `cursor`, `execute`, `fetchall`, `%s` 변수 전달) |
+| **4** | *(제작 예정)* 임베딩과 `pgvector` 검색 | `gemini-embedding-2` 임베딩, `vector(768)` 컬럼, `<=>` 코사인 거리 검색, PDF 청킹 및 메타데이터 필터 결합 |
+| **5** | *(제작 예정)* `pgvector` RAG 챗봇 완성 | `deps_type` + `@agent.tool`로 DB에서 필요한 조각만 꺼내 답하는 환각 방지 RAG 챗봇 |
 
 ### 3. `3.Graph/` *(예정)* — 다단계 워크플로우 제어 (`pydantic-graph`)
 

@@ -27,7 +27,7 @@
 | 폴더 (대단원) | 주차 | 차시 | 핵심 주제 | 노트북 구성 (`.ipynb`) |
 | :--- | :---: | :---: | :--- | :--- |
 | **[`1.pydantic/`](1.pydantic/)** | 1~6주 | 1~24차시 | 모듈 5가지, LLM 기초, OOP, `BaseModel`·`Field`·`Validator`, `output_type`, `tool` & `RunContext` | `1.LLM 기초` ~ `5. tool&RunContext` (5편 완료) |
-| **[`2.Rag/`](2.Rag/)** | 7~11주 | 25~44차시 | 자료의 한계 → DB 개념 & `%%sql` 기초 & 파이썬 연결(`psycopg`) → 임베딩 & `pgvector` → RAG 챗봇 | `1.자료가 필요한 이유` 외 3~4편 |
+| **[`2.Rag/`](2.Rag/)** | 7~11주 | 25~44차시 | 자료의 한계 → DB·Docker(`pgvector/pgvector`) & `%%sql` → 파이썬 DB 연결(`psycopg`) → 임베딩 & `pgvector` → RAG 챗봇 | `1.자료가 필요한 이유` ~ `5.RAG 챗봇` (5편) |
 | **`3.Graph/`** | 12~14주 | 45~56차시 | `GraphBuilder`, `@g.step`, Mermaid 시각화, 조건 분기(라우팅), 답변 검수 루프 | `1.Graph기초` ~ `3.검수루프_챗봇` (3편 예정) |
 | **`4.Eval/`** | 15~16주 | 57~64차시 | `TestModel`, `Dataset`, `Case`, 결정론적 평가기, `LLMJudge` 자동 채점 & 개선 | `1.TestModel과_Evals` ~ `2.LLMJudge_개선` (2편 예정) |
 
@@ -67,16 +67,18 @@
   - 웹 검색(`WebSearch`)만 썼을 때의 한계(수식 깨짐, 가짜 문제 지어냄, 비공개 문서 검색 불가)
   - `BinaryContent(..., media_type="application/pdf")`로 시험지(`문제지.pdf`, `답지.pdf`) 직접 첨부 + `@field_validator` 수식 검증
   - 직관 실험 3가지: ① 질문할 때마다 매번 파일을 다시 올려야 하는 불편함, ② 40쪽 통째 업로드 vs 필요한 문제 조각만 전달할 때의 용량·속도 차이, ③ 기출 50개 한꺼번에 업로드 시 용량 초과 에러 체험 *(DB·RAG 용어 스포일러 없이 다음 차시 동기 유발)*
-- **2단계 *(예정)* — 데이터베이스(DB) 개념 · SQL 기초 · 파이썬과 DB 연결**
+- **2단계 *(예정)* — 데이터베이스(DB) 개념 · Docker(`pgvector`) · `%%sql` 기초**
   - **DB 개념 입문**: 파이썬 변수(프로그램 끄면 증발) · 일반 파일/엑셀 vs **데이터베이스(DB)** 비교, 표(`Table`) · 행(`Row`) · 열(`Column`) 구조, **DBMS(`PostgreSQL`)와 주문어(`SQL`)**의 차이 이해
-  - **Docker 5분 개념 & DB 실행**: 복잡한 프로그램 설치 없이 `docker compose up -d`로 내 컴퓨터에 PostgreSQL 켜기 (또는 Supabase/Neon 클라우드 대안)
-  - **`jupysql`(`%%sql`) 필수 SQL 실습**: `CREATE TABLE`(표 만들기), `INSERT`(데이터 넣기), `SELECT` · `WHERE`(`ILIKE`) · `ORDER BY` · `LIMIT`(조건 검색), `TRUNCATE`/`DELETE`(초기화 및 재적재 패턴)
-  - **파이썬 코드와 DB 연결하기 (`psycopg`)**: `.env`에서 `DATABASE_URL` 불러오기, `psycopg.connect()` · `cursor()` · `cur.execute()` · `fetchall()`로 파이썬 변수(`%s`)를 넣어 데이터를 저장하고 꺼내오기 *(이후 AI `@agent.tool` 연결을 위한 필수 다리!)*
-- **3단계 *(예정)* — 텍스트 임베딩 & `pgvector` 벡터 검색**
+  - **Docker로 1분 만에 DB 켜기**: [`pgvector/pgvector`](https://hub.docker.com/r/pgvector/pgvector) 공식 이미지를 컨테이너로 실행해 복잡한 설치 없이 PostgreSQL 준비하기
+  - **`jupysql`(`%%sql`)로 표를 눈으로 보며 배우는 필수 SQL**: `CREATE TABLE`(표 만들기), `INSERT`(데이터 넣기), `SELECT` · `WHERE`(`ILIKE`) · `ORDER BY` · `LIMIT`(조건 검색), `TRUNCATE`/`DELETE`(초기화 및 재적재 패턴)
+- **3단계 *(예정)* — 파이썬 코드와 DB 연결하기 (`psycopg`)**
+  - 왜 `%%sql`만으로는 부족할까? (파이썬 함수·반복문·AI 도구 안에서는 파이썬 코드로 DB를 다뤄야 함!)
+  - `.env`에서 `DATABASE_URL` 불러오기, `psycopg.connect()` · `cursor()` · `cur.execute()` · `fetchall()` · `commit()` 실습 및 `%s`로 파이썬 변수 안전하게 전달하기
+- **4단계 *(예정)* — 텍스트 임베딩 & `pgvector` 벡터 검색**
   - 임베딩 원리와 `GoogleEmbeddingModel("gemini-embedding-2")` (`EmbeddingSettings(dimensions=768)`)
   - `CREATE EXTENSION vector`, `vector(768)` 컬럼, `<=>` 코사인 거리 연산자, `HNSW` 인덱스
   - PDF 텍스트 추출·청킹(Chunking) → `pgvector` 적재 + **SQL `WHERE` 메타데이터 필터 + 벡터 유사도 검색** 결합
-- **4단계 *(예정)* — `pgvector` 기반 RAG 챗봇 완성**
+- **5단계 *(예정)* — `pgvector` 기반 RAG 챗봇 완성**
   - 비로소 등장하는 **`RAG`(검색 증강 생성)** 개념 정리: `deps_type`으로 DB 연결·임베더 주입 + `@agent.tool`로 `pgvector` 검색 연결
   - 출처를 밝히며 답하고, 문서에 없는 내용은 모른다고 답하는 **환각 방지 RAG 챗봇** 완성
 
