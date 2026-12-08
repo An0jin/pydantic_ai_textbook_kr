@@ -23,3 +23,7 @@ __pycache__/
 !**/docker-compose.yml
 !.gitignore
 !.env.example
+
+# 5) 저작권 있는 수능 PDF는 GitHub 업로드 제외 (로컬에만 보관)
+**/문제지.pdf
+**/답지.pdf
