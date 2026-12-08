@@ -11,31 +11,32 @@
 
 ### 1. [`1.pydantic/`](1.pydantic/) — LLM 기초 · OOP · Pydantic · Pydantic AI 핵심
 
-| 순서 | 노트북 | 핵심 내용 |
-| :---: | :--- | :--- |
-| **1** | [`1.LLM 기초.ipynb`](1.pydantic/1.LLM%20%EA%B8%B0%EC%B4%88.ipynb) | 모듈 불러오기 5가지, 라이브러리 설치, Gemini API (`Provider → Model → Agent`), 멀티턴 대화, 이미지 이해, `WebSearch`, `@tool_plain` |
-| **2** | [`2.OOP기초.ipynb`](1.pydantic/2.OOP%EA%B8%B0%EC%B4%88.ipynb) | 클래스(`class`, `__init__`, `self`), 상속(`super`), 오버라이딩, 다형성, `isinstance`, 추상 클래스(`ABC`), 일반 클래스의 한계 |
-| **3** | [`3.pydantic이란?.ipynb`](1.pydantic/3.pydantic%EC%9D%B4%EB%9E%80%3F.ipynb) | `dict` vs `class` vs `BaseModel`, `Field` 범위·길이 제한, `typing`(`Literal`, `List[str]`), `@field_validator` & `@model_validator`(`before`/`after`) |
-| **4** | [`4.output.ipynb`](1.pydantic/4.output.ipynb) | `output_type`, `Field(description=...)`, 4지선다 퀴즈 생성기, `Union` 분기(`CharacterInfo \| NotFound`), `@agent.output_validator` & `ModelRetry` |
-| **5** | [`5. tool&RunContext.ipynb`](1.pydantic/5.%20tool%26RunContext.ipynb) | `@agent.tool_plain` vs `@agent.tool`, `deps_type=Player` & `RunContext`, `@agent.instructions` 동적 스탯 안내, 멀티 플레이어 분리 실험 |
+|    순서    | 노트북                                                                                          | 핵심 내용                                                                                                                                                                    |
+| :---------: | :---------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1** | [`1.LLM 기초.ipynb`](<1.pydantic/1.LLM%20%EA%B8%B0%EC%B4%88/1.LLM%20%EA%B8%B0%EC%B4%88.ipynb>) | 모듈 불러오기 5가지, 라이브러리 설치, Gemini API (`Provider → Model → Agent`), 지원 모델명 확인, 멀티턴 대화, 이미지 이해, `WebSearch`, `@tool_plain`                |
+| **2** | [`2.OOP기초.ipynb`](1.pydantic/2.OOP%EA%B8%B0%EC%B4%88.ipynb)                                  | 클래스(`class`, `__init__`, `self`), 상속(`super`), 오버라이딩, 다형성, `isinstance`, 추상 클래스(`ABC`), 일반 클래스의 한계                                     |
+| **3** | [`3.pydantic이란?.ipynb`](1.pydantic/3.pydantic%EC%9D%B4%EB%9E%80%3F.ipynb)                    | `dict` vs `class` vs `BaseModel`, `Field` 범위·길이 제한, `typing`(`Literal`, `List[str]`), `@field_validator` & `@model_validator`(`before`/`after`) |
+| **4** | [`4.output.ipynb`](1.pydantic/4.output.ipynb)                                                  | `output_type`, `Field(description=...)`, 4지선다 퀴즈 생성기, `Union` 분기(`CharacterInfo \| NotFound`), `@agent.output_validator` & `ModelRetry`                 |
+| **5** | [`5. tool&RunContext.ipynb`](<1.pydantic/5.%20tool%26RunContext.ipynb>)                        | `@agent.tool_plain` vs `@agent.tool`, `deps_type=Player` & `RunContext`, `@agent.instructions` 동적 스탯 안내, 멀티 플레이어 분리 실험                             |
 
-### 2. [`2.Rag/`](2.Rag/) — 문서 활용 · 데이터베이스(DB) & SQL · `pgvector` RAG
+### 2. [`2.Rag/`](2.Rag/) — DB · SQL · `pgvector` · 임베딩 · PDF 읽기 · RAG
 
-| 순서 | 노트북 | 핵심 내용 |
-| :---: | :--- | :--- |
-| **1** | [`1.자료가 필요한 이유.ipynb`](2.Rag/1.%EC%9E%90%EB%A3%8C%EA%B0%80%20%ED%95%84%EC%9A%94%ED%95%9C%20%EC%9D%B4%EC%9C%A0.ipynb) | 웹 검색(`WebSearch`)만의 한계, `BinaryContent`로 시험지 PDF 직접 첨부(`@field_validator` 수식 검증), 매번 재업로드하는 불편함·속도·용량 한계 체감 |
-| **2** | *(제작 예정)* DB · Docker(`pgvector`) & `%%sql` 기초 | 파이썬 변수·엑셀 vs DB 개념(`Table`·`Row`·`Column`), Docker로 `pgvector/pgvector` 실행, `%%sql`로 표를 직접 보며 배우는 필수 SQL |
-| **3** | *(제작 예정)* 파이썬과 DB 연결 (`psycopg`) | 파이썬 함수 안에서 DB를 다루는 법 (`psycopg.connect`, `cursor`, `execute`, `fetchall`, `%s` 변수 전달) |
-| **4** | *(제작 예정)* 임베딩과 `pgvector` 검색 | `gemini-embedding-2` 임베딩, `vector(768)` 컬럼, `<=>` 코사인 거리 검색, PDF 청킹 및 메타데이터 필터 결합 |
-| **5** | *(제작 예정)* `pgvector` RAG 챗봇 완성 | `deps_type` + `@agent.tool`로 DB에서 필요한 조각만 꺼내 답하는 환각 방지 RAG 챗봇 |
+|    순서    | 노트북                                                                                                                                                                                                           | 핵심 내용                                                                                                                                                                        |
+| :---------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1** | [`1.자료가 필요한 이유.ipynb`](<2.Rag/1.%EC%9E%90%EB%A3%8C%EA%B0%80%20%ED%95%84%EC%9A%94%ED%95%9C%20%EC%9D%B4%EC%9C%A0/1.%EC%9E%90%EB%A3%8C%EA%B0%80%20%ED%95%84%EC%9A%94%ED%95%9C%20%EC%9D%B4%EC%9C%A0.ipynb>) | 웹 검색(`WebSearch`)만의 한계, `BinaryContent`로 시험지 PDF 직접 첨부(`@field_validator` 수식 검증), 매번 재업로드하는 불편함·속도·용량 한계 체감                        |
+| **2** | [`2.도커 설치 및 SQL설치.ipynb`](<2.Rag/2.%EB%8F%84%EC%BB%A4%20%EC%84%A4%EC%B9%98%20%EB%B0%8F%20SQL%EC%84%A4%EC%B9%98/2.%EB%8F%84%EC%BB%A4%20%EC%84%A4%EC%B9%98%20%EB%B0%8F%20SQL%EC%84%A4%EC%B9%98.ipynb>)     | DB 개념(`Table`·`Row`·`Column`), 서버 이론(`Server`·`Client`·`localhost`·`Port 5432`), Docker(`pgvector/pgvector`) 실행, `DbGate` 클라이언트 접속         |
+| **3** | [`3.SQL 기초.ipynb`](<2.Rag/3.SQL%20%EA%B8%B0%EC%B4%88.ipynb>)                                                                                                                                                  | `DbGate`에서 배우는 `DDL`(`CREATE TABLE`, `TRUNCATE`, `DROP`) & `DML`(`INSERT`, `SELECT`, `WHERE`, `ILIKE`, `ORDER BY`, `LIMIT`, `UPDATE`, `DELETE`) |
+| **4** | [`4.파이썬 SQL연동.ipynb`](<2.Rag/4.%ED%8C%8C%EC%9D%B4%EC%8D%AC%20SQL%EC%97%B0%EB%8F%99.ipynb>)                                                                                                                 | 파이썬 `psycopg` 연결(`connect`, `cursor`, `commit`, `fetchall`, `fetchone`), SQL Injection 해킹 체험 & `%s` 바인드 변수 방어                                      |
+| **5** | [`5.SQL 심화.ipynb`](<2.Rag/5.SQL%20%EC%8B%AC%ED%99%94.ipynb>)                                                                                                                                                  | `CREATE EXTENSION vector`, `vector(3)` 미니 좌표, 거리 연산자 3총사(`<->` · `<=>` · `<#>`) 비교, `WHERE` 필터, 파이썬 `psycopg` + `pgvector`(`register_vector` · `Vector`) 연동 |
+| **6** | [`6.워드 임베딩.ipynb`](<2.Rag/6.%EC%9B%8C%EB%93%9C%20%EC%9E%84%EB%B2%A0%EB%94%A9.ipynb>)                                                                                                                       | `GoogleProvider → GoogleEmbeddingModel → Embedder`, 벡터 길이(`3072` → `EmbeddingSettings(dimensions=768)`), 지원 모델명 조회, `embed_documents` vs `embed_query`   |
+| **7** | [`7.PDF읽기.ipynb`](2.Rag/7.PDF%EC%9D%BD%EA%B8%B0/7.PDF%EC%9D%BD%EA%B8%B0.ipynb)                                                                                                                                | `pymupdf.get_text()`로 한 페이지(`별 헤는 밤.pdf`) · 여러 페이지(`백설공주.pdf`) 텍스트 추출, `get_pixmap()`으로 PNG 이미지 변환                                        |
+| **8** | [`8.정규표현식.ipynb`](2.Rag/8.%EC%A0%95%EA%B7%9C%ED%91%9C%ED%98%84%EC%8B%9D.ipynb)                                                                                                                            | 파이썬 `re` 필수 기호 11개(`\d`, `\s`, `+`, `{x}`, `{x,y}`, `.`, `\.`, `^`, `$`, `\|`, `[a-z]`), `(...)` 캡처 그룹, `re.findall()` · `re.sub()` · `re.split()`, AI 활용 팁    |
+| **9** | [`9.RAG.ipynb`](2.Rag/9.RAG/9.RAG.ipynb)                                                                                                                                                                        | 신재생에너지발전설비산업기사 기출 80문항 `pymupdf`+`re` 파싱 → `pgvector`(`Vector`) 적재 → `RagDeps(BaseModel)` · `ExamAnswer(output_type)` · `@rag_agent.tool` RAG 챗봇 완성 |
 
-### 3. `3.Graph/` *(예정)* — 다단계 워크플로우 제어 (`pydantic-graph`)
+### 3. `3.LLM 심화/` *(예정)* — 워크플로우 제어(`pydantic-graph`) & 테스트·자동 채점(`pydantic-evals`)
 
-- `GraphBuilder`, `@g.step`, Mermaid 시각화, 질문 의도별 조건 분기(라우팅), 답변 품질 검수 루프
-
-### 4. `4.Eval/` *(예정)* — 테스트 & 자동 채점 (`pydantic-evals`)
-
-- `TestModel` 단위 테스트, `Dataset` & `Case`, 결정론적 평가기, `LLMJudge` 자동 채점 및 개선 비교
+- **워크플로우 (`pydantic-graph`)**: `GraphBuilder`, `@g.step`, Mermaid 시각화, 질문 의도별 조건 분기(라우팅), 답변 품질 검수 루프
+- **테스트 & 자동 채점 (`pydantic-evals`)**: `TestModel` 단위 테스트, `Dataset` & `Case`, 결정론적 평가기, `LLMJudge` 자동 채점 및 개선 비교
 
 ---
 

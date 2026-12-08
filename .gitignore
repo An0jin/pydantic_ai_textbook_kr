@@ -24,6 +24,7 @@ __pycache__/
 !.gitignore
 !.env.example
 
-# 5) 저작권 있는 수능 PDF는 GitHub 업로드 제외 (로컬에만 보관)
+# 5) 저작권 있는 기출문제 PDF는 GitHub 업로드 제외 (로컬에만 보관)
 **/문제지.pdf
 **/답지.pdf
+**/신재생에너지발전설비산업기사.pdf

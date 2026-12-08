@@ -4,9 +4,9 @@
 
 - **대상**: 파이썬 기초 문법 수강 완료자 (학생·입문자·실무자 누구나 활용 가능한 범용 교재)
 - **분량**: 한 학기 정규 교과 — **16주 / 총 64차시** (주 4차시 기준, 1차시 = 50분)
-- **실습 환경**: **Jupyter Notebook** (VS Code Jupyter 또는 JupyterLab) + Python 3.10+ + **PostgreSQL (`pgvector` 확장)**
-  - DB 실행은 `docker-compose.yml`(`pgvector/pgvector:pg17`) 또는 원격 PostgreSQL(Supabase·Neon 등) 모두 지원
-- **사용 모델**: Google Gemini API (**`gemini-3.1-flash-lite`**, 임베딩 **`gemini-embedding-2`**)
+- **실습 환경**: **Jupyter Notebook** (VS Code Jupyter 또는 JupyterLab) + Python 3.10+ + **PostgreSQL (`pgvector` 확장)** + **DbGate**
+  - DB 실행은 `docker-compose.yml`(`pgvector/pgvector:pg17`) 기반 컨테이너 실행
+- **사용 모델**: Google Gemini API (**`gemini-3.1-flash-lite`**, 임베딩 **`gemini-embedding-001` / `gemini-embedding-2`**)
 - **수업 목표**: AI 에이전트(`pydantic-ai`), 데이터 검증(`pydantic`), 문서 검색(`PostgreSQL + pgvector`), 워크플로우(`pydantic-graph`), 자동 평가(`pydantic-evals`)를 단계별 실습으로 익혀 **정확하고 검증된 AI 챗봇**을 구현한다.
 
 ---
@@ -15,10 +15,10 @@
 
 1. **문제 제기 → 해결 도구 → 합체 (PBL 흐름)**:
    - `1.pydantic/`: 먼저 AI(`1.LLM 기초.ipynb`)를 써보며 *"답변이 문자열이라 코드로 못 쓰네!"*를 체감한 뒤 → `OOP`와 `Pydantic`을 배우고 → `4.output.ipynb`에서 합체합니다.
-   - `2.Rag/`: 먼저 `DB`·`RAG` 용어 스포일러 없이 **웹 검색과 PDF 통째 업로드의 불편함·한계**(`1.자료가 필요한 이유.ipynb`)를 직접 체감한 뒤 → **DB와 SQL 기초**를 배우고 → **임베딩과 `pgvector`**를 거쳐 **RAG 챗봇**을 완성합니다.
-2. **독립 실행 가능한 셀 & `Provider → Model → Agent` 통일**: 모든 코드 셀은 필요한 `import`와 3단계 조립을 포함해 어느 셀만 따로 실행해도 바로 동작합니다.
-3. **목적 중심 SQL**: 복잡한 `UPDATE`·`JOIN` 대신 문서 저장·초기화(`TRUNCATE`/`DELETE`)·필터링·유사도 정렬에 꼭 필요한 필수 SQL만 Jupyter `%%sql` 셀로 바로 실습합니다.
-4. **불필요한 전문 용어 최소화**: 입문 단계에서 부담스러운 전문 용어나 웹 백엔드 지식 등은 과감히 덜어내고 직관적인 일상·게임·시험지 예제로 설명합니다.
+   - `2.Rag/`: 먼저 `DB`·`RAG` 용어 스포일러 없이 **웹 검색과 PDF 통째 업로드의 불편함·한계**(`1.자료가 필요한 이유.ipynb`)를 직접 체감한 뒤 → **DB·서버 이론 & Docker & DbGate** → **SQL 기초** → **파이썬 `psycopg` 연동** → **SQL 심화(`pgvector`)** → **워드 임베딩** → **PDF 읽기(`pymupdf`)** → **정규표현식(`re`)** 을 하나씩 익히고 마지막에 **기출문제 RAG 챗봇**으로 합체합니다.
+2. **독립 실행 가능한 셀 & 3단계 조립 통일**: 모든 코드 셀은 필요한 `import`와 `Provider → Model → Agent / Embedder` 조립을 포함해 어느 셀만 따로 실행해도 바로 동작합니다.
+3. **목적 중심 SQL & 직관 도구 (`DbGate`)**: 복잡한 `VIEW`·`DCL`·`JOIN` 대신 `DDL`과 `DML` 핵심만 무료 GUI 클라이언트 **`DbGate`** 에서 눈으로 표를 보며 익히고, 파이썬에서는 **`psycopg`** + 바인드 변수(`%s`)로 그대로 연결합니다.
+4. **불필요한 전문 용어 최소화**: 입문 단계에서 부담스러운 전문 용어나 웹 백엔드 지식 등은 과감히 덜어내고 직관적인 일상·게임·동화·시험지 예제로 설명합니다.
 
 ---
 
@@ -27,9 +27,8 @@
 | 폴더 (대단원) | 주차 | 차시 | 핵심 주제 | 노트북 구성 (`.ipynb`) |
 | :--- | :---: | :---: | :--- | :--- |
 | **[`1.pydantic/`](1.pydantic/)** | 1~6주 | 1~24차시 | 모듈 5가지, LLM 기초, OOP, `BaseModel`·`Field`·`Validator`, `output_type`, `tool` & `RunContext` | `1.LLM 기초` ~ `5. tool&RunContext` (5편 완료) |
-| **[`2.Rag/`](2.Rag/)** | 7~11주 | 25~44차시 | 자료의 한계 → DB·Docker(`pgvector/pgvector`) & `%%sql` → 파이썬 DB 연결(`psycopg`) → 임베딩 & `pgvector` → RAG 챗봇 | `1.자료가 필요한 이유` ~ `5.RAG 챗봇` (5편) |
-| **`3.Graph/`** | 12~14주 | 45~56차시 | `GraphBuilder`, `@g.step`, Mermaid 시각화, 조건 분기(라우팅), 답변 검수 루프 | `1.Graph기초` ~ `3.검수루프_챗봇` (3편 예정) |
-| **`4.Eval/`** | 15~16주 | 57~64차시 | `TestModel`, `Dataset`, `Case`, 결정론적 평가기, `LLMJudge` 자동 채점 & 개선 | `1.TestModel과_Evals` ~ `2.LLMJudge_개선` (2편 예정) |
+| **[`2.Rag/`](2.Rag/)** | 7~11주 | 25~44차시 | 자료의 한계 → Docker·DB·서버이론(`DbGate`) → SQL 기초 → `psycopg` 연동 → `pgvector` 심화 → 워드 임베딩 → `pymupdf` PDF 읽기 → 정규표현식(`re`) → RAG 챗봇 | `1.자료가 필요한 이유` ~ `9.RAG` (9편 완료) |
+| **`3.LLM 심화/`** | 12~16주 | 45~64차시 | `pydantic-graph` 워크플로우(`GraphBuilder`, 조건 분기, 검수 루프) & `pydantic-evals`(`TestModel`, `Dataset`, `LLMJudge` 자동 채점) | Graph 3편 + Evals 2편 (총 5편 예정) |
 
 ---
 
@@ -37,54 +36,67 @@
 
 ### 1. [`1.pydantic/`](1.pydantic/) — LLM · OOP · Pydantic · Pydantic AI 핵심 (1~6주 / 24차시)
 
-- **`1.LLM 기초.ipynb`** — 모듈, 라이브러리 & 첫 번째 AI 에이전트
+- **`1.LLM 기초/1.LLM 기초.ipynb`** *(완료)* — 모듈, 라이브러리 & 첫 번째 AI 에이전트
   - 모듈 불러오기 5가지(`import`, `import as`, `from import`, `from import as`, `from import *` + 이름 충돌 주의)
   - 표준 vs 외부 라이브러리(`%pip install`), `.env` API 키 관리(`python-dotenv`)
-  - `Provider → Model → Agent` (`gemini-3.1-flash-lite`), 멀티턴 대화(`message_history`), 이미지 이해(`BinaryContent`), `WebSearch`, `@agent.tool_plain` 미니 게임 조작, 문자열 출력의 한계 체험
-- **`2.OOP기초.ipynb`** — 클래스, 상속 & 일반 클래스의 한계
+  - `Provider → Model → Agent` (`gemini-3.1-flash-lite`), 지원 모델명 조회(`GoogleModelName`), 멀티턴 대화(`message_history`), 이미지 이해(`BinaryContent`), `WebSearch`, `@agent.tool_plain` 미니 게임 조작, 문자열 출력의 한계 체험
+- **`2.OOP기초.ipynb`** *(완료)* — 클래스, 상속 & 일반 클래스의 한계
   - `class`, `__init__`, `self`, 메서드 기본 (`Human`)
   - 상속(`super()`), 메서드 오버라이딩 (`Teacher`, `Developer`, `Student`)
   - 다형성(`for`), `isinstance()`, 추상 클래스(`ABC`, `@abstractmethod`), 종합 실습(`SchoolManager`) 및 일반 클래스의 타입 검증 한계 체험
-- **`3.pydantic이란?.ipynb`** — 4단계 데이터 검문소
+- **`3.pydantic이란?.ipynb`** *(완료)* — 4단계 데이터 검문소
   - 1단계: `dict` vs 일반 `class` vs `Pydantic BaseModel`
   - 2단계: `Field` 길이·범위 제한(`min_length`, `max_length`, `ge`, `le`, `gt`, `lt`)
   - 3단계: `typing` (`Literal`, `List[str]`)으로 정해진 보기와 리스트 내부 타입 제한
   - 4단계: `@field_validator` & `@model_validator` (`mode="before"` 자동 보정 / `mode="after"` 복합 검사)
-- **`4.output.ipynb`** — 구조화된 출력(`output_type`) 합체!
+- **`4.output.ipynb`** *(완료)* — 구조화된 출력(`output_type`) 합체!
   - 일반 `str` 출력의 함정(`"강남순은 남자다"` 버그) → `output_type=Human` 해결
   - `Field(description=...)`이 AI 양식지(`model_json_schema()`)로 전달되는 원리
   - `list[str]` + `Field` 범위로 4지선다 퀴즈 생성기, `Union` 분기(`CharacterInfo | NotFound`), `@agent.output_validator` & `ModelRetry`
-- **`5. tool&RunContext.ipynb`** — 스탯을 공유하는 RPG 에이전트
+- **`5. tool&RunContext.ipynb`** *(완료)* — 스탯을 공유하는 RPG 에이전트
   - `@agent.tool_plain` vs `@agent.tool` 비교
   - `deps_type=Player` & `RunContext[Player]` (`ctx.deps`로 `move`, `heal`, `buy_item` 스탯 공유)
   - `@agent.instructions` 동적 스탯 주입 & 에이전트 1개로 플레이어 2명 분리 실행
 
 ---
 
-### 2. [`2.Rag/`](2.Rag/) — 자료의 한계 · DB & SQL · `pgvector` RAG (7~11주 / 20차시)
+### 2. [`2.Rag/`](2.Rag/) — DB · SQL · `pgvector` · 임베딩 · PDF 읽기 · RAG (7~11주 / 20차시)
 
-- **`1.자료가 필요한 이유.ipynb`** *(완료)* — 왜 그냥 물어보거나 파일을 통째로 올리면 안 될까?
+- **`1.자료가 필요한 이유/1.자료가 필요한 이유.ipynb`** *(완료)* — 왜 그냥 물어보거나 파일을 통째로 올리면 안 될까?
   - 웹 검색(`WebSearch`)만 썼을 때의 한계(수식 깨짐, 가짜 문제 지어냄, 비공개 문서 검색 불가)
-  - `BinaryContent(..., media_type="application/pdf")`로 시험지(`문제지.pdf`, `답지.pdf`) 직접 첨부 + `@field_validator` 수식 검증
-  - 직관 실험 3가지: ① 질문할 때마다 매번 파일을 다시 올려야 하는 불편함, ② 40쪽 통째 업로드 vs 필요한 문제 조각만 전달할 때의 용량·속도 차이, ③ 기출 50개 한꺼번에 업로드 시 용량 초과 에러 체험 *(DB·RAG 용어 스포일러 없이 다음 차시 동기 유발)*
-- **2단계 *(예정)* — 데이터베이스(DB) 개념 · Docker(`pgvector`) · `%%sql` 기초**
-  - **DB 개념 입문**: 파이썬 변수(프로그램 끄면 증발) · 일반 파일/엑셀 vs **데이터베이스(DB)** 비교, 표(`Table`) · 행(`Row`) · 열(`Column`) 구조, **DBMS(`PostgreSQL`)와 주문어(`SQL`)**의 차이 이해
-  - **Docker로 1분 만에 DB 켜기**: [`pgvector/pgvector`](https://hub.docker.com/r/pgvector/pgvector) 공식 이미지를 컨테이너로 실행해 복잡한 설치 없이 PostgreSQL 준비하기
-  - **`jupysql`(`%%sql`)로 표를 눈으로 보며 배우는 필수 SQL**: `CREATE TABLE`(표 만들기), `INSERT`(데이터 넣기), `SELECT` · `WHERE`(`ILIKE`) · `ORDER BY` · `LIMIT`(조건 검색), `TRUNCATE`/`DELETE`(초기화 및 재적재 패턴)
-- **3단계 *(예정)* — 파이썬 코드와 DB 연결하기 (`psycopg`)**
-  - 왜 `%%sql`만으로는 부족할까? (파이썬 함수·반복문·AI 도구 안에서는 파이썬 코드로 DB를 다뤄야 함!)
-  - `.env`에서 `DATABASE_URL` 불러오기, `psycopg.connect()` · `cursor()` · `cur.execute()` · `fetchall()` · `commit()` 실습 및 `%s`로 파이썬 변수 안전하게 전달하기
-- **4단계 *(예정)* — 텍스트 임베딩 & `pgvector` 벡터 검색**
-  - 임베딩 원리와 `GoogleEmbeddingModel("gemini-embedding-2")` (`EmbeddingSettings(dimensions=768)`)
-  - `CREATE EXTENSION vector`, `vector(768)` 컬럼, `<=>` 코사인 거리 연산자, `HNSW` 인덱스
-  - PDF 텍스트 추출·청킹(Chunking) → `pgvector` 적재 + **SQL `WHERE` 메타데이터 필터 + 벡터 유사도 검색** 결합
-- **5단계 *(예정)* — `pgvector` 기반 RAG 챗봇 완성**
-  - 비로소 등장하는 **`RAG`(검색 증강 생성)** 개념 정리: `deps_type`으로 DB 연결·임베더 주입 + `@agent.tool`로 `pgvector` 검색 연결
-  - 출처를 밝히며 답하고, 문서에 없는 내용은 모른다고 답하는 **환각 방지 RAG 챗봇** 완성
+  - `BinaryContent(..., media_type="application/pdf")`로 시험지 직접 첨부 + `@field_validator` 수식 검증 *(저작권 보호를 위해 수능 PDF는 저장소 제외, 공식 사이트 안내)*
+  - 직관 실험 3가지: ① 질문할 때마다 매번 파일을 다시 올려야 하는 불편함, ② 40쪽 통째 업로드 vs 필요한 문제 조각만 전달할 때의 용량·속도 차이, ③ 기출 50개 한꺼번에 업로드 시 용량 초과 에러 체험
+- **`2.도커 설치 및 SQL설치/2.도커 설치 및 SQL설치.ipynb`** *(완료)* — DB 개념 · 서버 이론 · Docker & `DbGate`
+  - **DB 개념 입문**: 파이썬 변수·엑셀 vs DB 비교, `Table` · `Column` · `Row`, `DB` vs `DBMS(PostgreSQL)` vs `SQL`
+  - **서버 이론**: `Server` vs `Client`, `Host`(`localhost` / `127.0.0.1`), `Port`(`5432`)
+  - **Docker 실행 & 클라이언트 접속**: [`pgvector/pgvector:pg17`](https://hub.docker.com/r/pgvector/pgvector) `docker-compose.yml` 해설, `docker compose pull` → `up -d`, 무료 GUI 클라이언트 **`DbGate`** 설치 및 접속
+- **`3.SQL 기초.ipynb`** *(완료)* — `DbGate`에서 배우는 `DDL`과 `DML`
+  - `DDL`: 파이썬 `BaseModel`과 1:1 비교로 배우는 `CREATE TABLE`(`SERIAL`, `INTEGER`, `REAL`, `TEXT`, `PRIMARY KEY`, `NOT NULL`, `DEFAULT`), `TRUNCATE TABLE`, `DROP TABLE`
+  - `DML`: `INSERT INTO`, `SELECT` · `WHERE`(`=`, `LIKE`/`ILIKE`) · `ORDER BY` · `LIMIT`, `UPDATE` · `DELETE` (`WHERE` 누락 대참사 주의)
+- **`4.파이썬 SQL연동.ipynb`** *(완료)* — 파이썬 `psycopg` 연결 & SQL Injection 방어
+  - `connect`, `cursor`, `commit`, `fetchall()`, `fetchone()` 및 `for` 반복문 일괄 저장
+  - f-string SQL 조합의 위험성(**SQL Injection** `SELECT`·`DELETE` 해킹 체험) → **`%s` 바인드 변수(`params=...`)** 로 안전하게 방어하기
+- **`5.SQL 심화.ipynb`** *(완료)* — `pgvector` 익스텐션 · 거리 연산자 3총사 & 파이썬 연동
+  - `ILIKE` 글자 검색의 한계 → `CREATE EXTENSION IF NOT EXISTS vector;`
+  - `vector(3)` 미니 좌표 테이블(`foods`)로 거리 연산자 3총사 **`<->`**(직선 거리) · **`<=>`**(코사인 비율 거리) · **`<#>`**(음수 내적 화력 점수) 비교, `<=>`를 AI 검색에서 1순위로 쓰는 이유, `WHERE` 필터 결합
+  - 파이썬 `psycopg` + `pgvector`(`register_vector`, `Vector`) 연동으로 `::vector` 캐스팅 없이 벡터 저장·검색하기
+- **`6.워드 임베딩.ipynb`** *(완료)* — 글자를 숫자 좌표(벡터)로 자동 변환하기
+  - `GoogleProvider → GoogleEmbeddingModel → Embedder` 3단계 조립, 기본 `3072`차원 확인 및 `EmbeddingSettings(dimensions=768)` 조절
+  - 지원 임베딩 모델명 조회(`GoogleEmbeddingModelName`), `embed_documents()` vs `embed_query()` 의미 유사도 검색 체험
+- **`7.PDF읽기/7.PDF읽기.ipynb`** *(완료)* — `pymupdf`로 실제 PDF 문서 텍스트 추출하기
+  - 퍼블릭 도메인 샘플(`별 헤는 밤.pdf`, `백설공주.pdf`)로 1페이지 / 여러 페이지(`for`, `"\n".join`) 읽기
+  - 그림·스캔 PDF의 한계와 `page.get_pixmap().tobytes("png")` PNG 변환 미리보기
+- **`8.정규표현식.ipynb`** *(완료)* — PDF 텍스트를 문제별로 자르는 `re` 핵심 패턴
+  - 필수 기호 11개(`\d`, `\s`, `+`, `{x}`, `{x,y}`, `.`, `\.`, `^`, `$`, `|`, `[a-z]` + `(?m)`, `(...)`, raw string `r"..."`)
+  - 핵심 함수 3개: `re.findall()`(괄호 없음 vs `(...)` 캡처 그룹 비교), `re.sub()`(줄바꿈·공백 정리), `re.split()`(줄 시작 문제번호 기준 분리)
+  - 미니 시험지 분리 실습, 전화번호·이메일 추출 미션 & AI에게 정규표현식 잘 시키는 프롬프트 팁
+- **`9.RAG/9.RAG.ipynb`** *(완료)* — 신재생에너지발전설비산업기사 기출문제 RAG 챗봇 완성
+  - `pymupdf.get_text()` + `re`로 기출 PDF 80문항 + 정답표 추출 → `gemini-embedding-001`(768차원) 문제 임베딩 → `pgvector`(`register_vector` · `Vector`)로 PostgreSQL(`exam_problems`) 적재 *(저작권 보호를 위해 기출 PDF는 `.gitignore` 제외, 다운로드 링크 안내)*
+  - `RagDeps(BaseModel)` 의존성 주입 + `ExamAnswer(BaseModel)` `output_type` 구조화 + `@rag_agent.tool` (`search_exam` `<=>` 벡터 검색) 연결 → 한 셀=한 역할로 정리된 기출문제 튜터 완성
 
 ---
 
-### 3. `3.Graph/` — 다단계 워크플로우 제어: Pydantic Graph (12~14주 / 12차시)
+### 3. `3.LLM 심화/` — 워크플로우 제어(`pydantic-graph`) & 자동 채점(`pydantic-evals`) (12~16주 / 20차시)
 
 - **1단계 — `pydantic_graph` 입문과 시각화**
   - `GraphBuilder`, `@g.step`, `StepContext`, `start_node`, `end_node`
@@ -94,15 +106,10 @@
   - 질문 의도에 따라 `일반 대화` / `pgvector RAG 검색` / `도구 실행` 노드로 자동 분기
 - **3단계 — 검수 루프 & 다단계 RAG 챗봇 완성**
   - 답변 품질·근거 기준 미달 시 재생성하는 **검수 루프**(`max_retries`로 무한 루프 방지) 통합 챗봇
-
----
-
-### 4. `4.Eval/` — 신뢰성 검증과 자동 채점: 테스트 & Pydantic Evals (15~16주 / 8차시)
-
-- **1단계 — `TestModel` 단위 테스트 & `pydantic_evals` 기초**
+- **4단계 — `TestModel` 단위 테스트 & `pydantic_evals` 기초**
   - `TestModel`과 `agent.override()`로 API 호출 없이 로직 빠르게 테스트하기
   - `Case`, `Dataset`, `await dataset.evaluate(...)`, `report.print()` & 결정론적 평가기(`EqualsExpected`, `Contains`, `IsInstance`, `MaxDuration`)
-- **2단계 — 커스텀 평가기, `LLMJudge` & 챗봇 품질 개선**
+- **5단계 — 커스텀 평가기, `LLMJudge` & 챗봇 품질 개선**
   - 커스텀 `Evaluator` 작성 + `LLMJudge`로 정확성·환각 여부 자동 채점
   - 1차 평가 리포트 분석 → 프롬프트·청킹·그래프 개선 → 2차 재평가 점수 비교
 
@@ -115,9 +122,8 @@ pydantic_ai_textbook_kr/
 ├── README.md                    # 폴더별 목차 및 실행 가이드
 ├── CURRICULUM.md                # 전체 커리큘럼 상세 로드맵 (현재 파일)
 ├── .env.example                 # GEMINI_API_KEY, DATABASE_URL 템플릿
-├── .gitignore                   # .ipynb, .md, .pdf, docker-compose.yml 등만 추적
+├── .gitignore                   # .ipynb, .md, 공개 .pdf, docker-compose.yml 등만 추적 (기출 PDF 제외)
 ├── 1.pydantic/                  # 1단원 완료 (1.LLM 기초 ~ 5. tool&RunContext)
-├── 2.Rag/                       # 2단원 진행 중 (1.자료가 필요한 이유 -> DB/SQL -> pgvector -> RAG)
-├── 3.Graph/                     # 3단원 예정 (Pydantic Graph)
-└── 4.Eval/                      # 4단원 예정 (TestModel & Pydantic Evals)
+├── 2.Rag/                       # 2단원 완료 (1.자료가 필요한 이유 ~ 9.RAG)
+└── 3.LLM 심화/                  # 3단원 예정 (Pydantic Graph & Pydantic Evals)
 ```
