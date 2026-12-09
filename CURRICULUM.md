@@ -90,9 +90,9 @@
   - 필수 기호 11개(`\d`, `\s`, `+`, `{x}`, `{x,y}`, `.`, `\.`, `^`, `$`, `|`, `[a-z]` + `(?m)`, `(...)`, raw string `r"..."`)
   - 핵심 함수 3개: `re.findall()`(괄호 없음 vs `(...)` 캡처 그룹 비교), `re.sub()`(줄바꿈·공백 정리), `re.split()`(줄 시작 문제번호 기준 분리)
   - 미니 시험지 분리 실습, 전화번호·이메일 추출 미션 & AI에게 정규표현식 잘 시키는 프롬프트 팁
-- **`9.RAG/9.RAG.ipynb`** *(완료)* — 신재생에너지발전설비산업기사 기출문제 RAG 챗봇 완성
-  - `pymupdf.get_text()` + `re`로 기출 PDF 80문항 + 정답표 추출 → `gemini-embedding-001`(768차원) 문제 임베딩 → `pgvector`(`register_vector` · `Vector`)로 PostgreSQL(`exam_problems`) 적재 *(저작권 보호를 위해 기출 PDF는 `.gitignore` 제외, 다운로드 링크 안내)*
-  - `RagDeps(BaseModel)` 의존성 주입 + `ExamAnswer(BaseModel)` `output_type` 구조화 + `@rag_agent.tool` (`search_exam` `<=>` 벡터 검색) 연결 → 한 셀=한 역할로 정리된 기출문제 튜터 완성
+- **`9.RAG/9.RAG.ipynb`** *(완료)* — 수능 영어영역 기출문제 RAG 챗봇 완성
+  - `pymupdf.get_text()` + `re`로 `영어영역_문제지.pdf` · `영어영역_정답표.pdf` 홀수형 45문항 추출 → `gemini-embedding-001`(768차원) 임베딩 → `pgvector`(`register_vector` · `Vector`)로 PostgreSQL(`english_exam`) 적재 *(저작권 보호를 위해 기출 PDF는 `.gitignore` 제외)*
+  - `RagDeps(BaseModel)` 의존성 주입 + `ExamAnswer(BaseModel)` `output_type` 구조화 + `@rag_agent.tool` (`search_exam` `<=>` 벡터 검색) 연결 → 한 셀=한 역할로 정리된 수능 영어 튜터 완성
 
 ---
 
