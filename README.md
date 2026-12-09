@@ -9,15 +9,15 @@
 
 ## 목차 (폴더별 구성)
 
-### 1. [`1.pydantic/`](1.pydantic/) — LLM 기초 · OOP · Pydantic · Pydantic AI 핵심
+### 1. [`1.Pydantic/`](1.Pydantic/) — LLM 기초 · OOP · Pydantic · Pydantic AI 핵심
 
 |    순서    | 노트북                                                                                          | 핵심 내용                                                                                                                                                                    |
 | :---------: | :---------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1** | [`1.LLM 기초.ipynb`](<1.pydantic/1.LLM%20%EA%B8%B0%EC%B4%88/1.LLM%20%EA%B8%B0%EC%B4%88.ipynb>) | 모듈 불러오기 5가지, 라이브러리 설치, Gemini API (`Provider → Model → Agent`), 지원 모델명 확인, 멀티턴 대화, 이미지 이해, `WebSearch`, `@tool_plain`                |
-| **2** | [`2.OOP기초.ipynb`](1.pydantic/2.OOP%EA%B8%B0%EC%B4%88/2.OOP%EA%B8%B0%EC%B4%88.ipynb)                                  | 클래스(`class`, `__init__`, `self`), 상속(`super`), 오버라이딩, 다형성, `isinstance`, 추상 클래스(`ABC`), 일반 클래스의 한계                                     |
-| **3** | [`3.pydantic이란.ipynb`](1.pydantic/3.pydantic%EC%9D%B4%EB%9E%80/3.pydantic%EC%9D%B4%EB%9E%80.ipynb)                    | `dict` vs `class` vs `BaseModel`, `Field` 범위·길이 제한, `typing`(`Literal`, `List[str]`), `@field_validator` & `@model_validator`(`before`/`after`) |
-| **4** | [`4.output.ipynb`](1.pydantic/4.output/4.output.ipynb)                                                  | `output_type`, `Field(description=...)`, 4지선다 퀴즈 생성기, `Union` 분기(`CharacterInfo \| NotFound`), `@agent.output_validator` & `ModelRetry`                 |
-| **5** | [`5.Tool&RunContext.ipynb`](1.pydantic/5.Tool%26RunContext/5.Tool%26RunContext.ipynb)                        | `@agent.tool_plain` vs `@agent.tool`, `deps_type=Player` & `RunContext`, `@agent.instructions` 동적 스탯 안내, 멀티 플레이어 분리 실험                             |
+| **1** | [`1.LLM 기초.ipynb`](<1.Pydantic/1.LLM%20%EA%B8%B0%EC%B4%88/1.LLM%20%EA%B8%B0%EC%B4%88.ipynb>) | 모듈 불러오기 5가지, 라이브러리 설치, Gemini API (`Provider → Model → Agent`), 지원 모델명 확인, 멀티턴 대화, 이미지 이해, `WebSearch`, `@tool_plain`                |
+| **2** | [`2.OOP기초.ipynb`](1.Pydantic/2.OOP%EA%B8%B0%EC%B4%88/2.OOP%EA%B8%B0%EC%B4%88.ipynb)                                  | 클래스(`class`, `__init__`, `self`), 상속(`super`), 오버라이딩, 다형성, `isinstance`, 추상 클래스(`ABC`), 일반 클래스의 한계                                     |
+| **3** | [`3.Pydantic이란.ipynb`](1.Pydantic/3.Pydantic%EC%9D%B4%EB%9E%80/3.Pydantic%EC%9D%B4%EB%9E%80.ipynb)                    | `dict` vs `class` vs `BaseModel`, `Field` 범위·길이 제한, `typing`(`Literal`, `List[str]`), `@field_validator` & `@model_validator`(`before`/`after`) |
+| **4** | [`4.output.ipynb`](1.Pydantic/4.output/4.output.ipynb)                                                  | `output_type`, `Field(description=...)`, 4지선다 퀴즈 생성기, `Union` 분기(`CharacterInfo \| NotFound`), `@agent.output_validator` & `ModelRetry`                 |
+| **5** | [`5.Tool&RunContext.ipynb`](1.Pydantic/5.Tool%26RunContext/5.Tool%26RunContext.ipynb)                        | `@agent.tool_plain` vs `@agent.tool`, `deps_type=Player` & `RunContext`, `@agent.instructions` 동적 스탯 안내, 멀티 플레이어 분리 실험                             |
 
 ### 2. [`2.Rag/`](2.Rag/) — DB · SQL · `pgvector` · 임베딩 · PDF 읽기 · RAG
 
@@ -33,10 +33,12 @@
 | **8** | [`8.정규표현식.ipynb`](2.Rag/8.%EC%A0%95%EA%B7%9C%ED%91%9C%ED%98%84%EC%8B%9D/8.%EC%A0%95%EA%B7%9C%ED%91%9C%ED%98%84%EC%8B%9D.ipynb)                                                                                                                            | 파이썬 `re` 필수 기호 11개(`\d`, `\s`, `+`, `{x}`, `{x,y}`, `.`, `\.`, `^`, `$`, `\|`, `[a-z]`), `(...)` 캡처 그룹, `re.findall()` · `re.sub()` · `re.split()`, AI 활용 팁    |
 | **9** | [`9.RAG.ipynb`](2.Rag/9.RAG/9.RAG.ipynb)                                                                                                                                                                        | 신재생에너지발전설비산업기사 기출 80문항 `pymupdf`+`re` 파싱 → `pgvector`(`Vector`) 적재 → `RagDeps(BaseModel)` · `ExamAnswer(output_type)` · `@rag_agent.tool` RAG 챗봇 완성 |
 
-### 3. `3.LLM 심화/` *(예정)* — 워크플로우 제어(`pydantic-graph`) & 테스트·자동 채점(`pydantic-evals`)
+### 3. [`3.LLM 심화/`](<3.LLM%20%EC%8B%AC%ED%99%94/>) — 워크플로우 제어(`pydantic-graph`)
 
-- **워크플로우 (`pydantic-graph`)**: `GraphBuilder`, `@g.step`, Mermaid 시각화, 질문 의도별 조건 분기(라우팅), 답변 품질 검수 루프
-- **테스트 & 자동 채점 (`pydantic-evals`)**: `TestModel` 단위 테스트, `Dataset` & `Case`, 결정론적 평가기, `LLMJudge` 자동 채점 및 개선 비교
+|    순서    | 노트북                                                                                               | 핵심 내용                                                                                                                                      |
+| :---------: | :--------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1** | [`1.Graph.ipynb`](<3.LLM%20%EC%8B%AC%ED%99%94/1.Graph/1.Graph.ipynb>) | `GraphBuilder`, `@g.step`, `graph.render()`, `input_type`/`output_type`, `state_type` vs `deps_type`, `g.decision()` 조건 분기, 라면 끓이기 루프, AI 자가 검수 루프 |
+| **2** | *(향후 계획)* `Eval` (`pydantic-evals`) | `TestModel` 단위 테스트, `Case` · `Dataset` 시험지 구성, 내장/커스텀 `Evaluator`, `LLMJudge` 자동 채점 |
 
 ---
 
@@ -44,7 +46,7 @@
 
 ### 1. API 키 설정
 
-[Google AI Studio](https://aistudio.google.com/apikey)에서 Gemini API 키를 발급받은 뒤, 프로젝트 루트 또는 실습할 폴더(`1.pydantic/.env`, `2.Rag/.env` 등)에 `.env` 파일을 만들고 아래처럼 저장합니다. ([`.env.example`](.env.example) 참고)
+[Google AI Studio](https://aistudio.google.com/apikey)에서 Gemini API 키를 발급받은 뒤, 프로젝트 루트 또는 실습할 폴더(`1.Pydantic/.env`, `2.Rag/.env` 등)에 `.env` 파일을 만들고 아래처럼 저장합니다. ([`.env.example`](.env.example) 참고)
 
 ```text
 GEMINI_API_KEY=여기에_본인의_GEMINI_API_키를_입력하세요
@@ -52,4 +54,4 @@ GEMINI_API_KEY=여기에_본인의_GEMINI_API_키를_입력하세요
 
 ### 2. 노트북 실행
 
-VS Code 또는 JupyterLab에서 각 단원 폴더(`1.pydantic/`, `2.Rag/` 등)의 노트북을 순서대로 열어 실행하세요. 필요한 라이브러리는 각 노트북 상단의 `%pip install` 셀에서 바로 설치할 수 있습니다.
+VS Code 또는 JupyterLab에서 각 단원 폴더(`1.Pydantic/`, `2.Rag/` 등)의 노트북을 순서대로 열어 실행하세요. 필요한 라이브러리는 각 노트북 상단의 `%pip install` 셀에서 바로 설치할 수 있습니다.
