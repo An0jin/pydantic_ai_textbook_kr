@@ -24,11 +24,11 @@
 
 ## 전체 목차 (폴더 기준 로드맵)
 
-| 폴더 (대단원) | 주차 | 차시 | 핵심 주제 | 노트북 구성 (`.ipynb`) |
-| :--- | :---: | :---: | :--- | :--- |
-| **[`1.Pydantic/`](1.Pydantic/)** | 1~6주 | 1~24차시 | 모듈 5가지, LLM 기초, OOP, `BaseModel`·`Field`·`Validator`, `output_type`, `tool` & `RunContext` | `1.LLM 기초` ~ `5.Tool&RunContext` (5편 완료) |
-| **[`2.Rag/`](2.Rag/)** | 7~11주 | 25~44차시 | 자료의 한계 → Docker·DB·서버이론(`DbGate`) → SQL 기초 → `psycopg` 연동 → `pgvector` 심화 → 워드 임베딩 → `pymupdf` PDF 읽기 → 정규표현식(`re`) → RAG 챗봇 | `1.자료가 필요한 이유` ~ `9.RAG` (9편 완료) |
-| **[`3.LLM 심화/`](<3.LLM%20%EC%8B%AC%ED%99%94/>)** | 12~16주 | 45~64차시 | `pydantic-graph` 워크플로우 · `pydantic-evals` 자동 채점 · `Graph&Eval` 융합 *(필수)* + 선택 과정(LLM 서버 · 로봇 조작 · 애플리케이션 만들기) | `1.Graph` ~ `3.Graph&Eval` *(필수, 3편 완료)* + 선택 과정 |
+| 폴더 (대단원)                                             |  주차  |   차시   | 핵심 주제                                                                                                                                                                     | 노트북 구성 (`.ipynb`)                                        |
+| :-------------------------------------------------------- | :-----: | :-------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------- |
+| **[`1.Pydantic/`](1.Pydantic/)**                   |  1~6주  | 1~24차시 | 모듈 5가지, LLM 기초, OOP, `BaseModel`·`Field`·`Validator`, `output_type`, `tool` & `RunContext`                                                                | `1.LLM 기초` ~ `5.Tool&RunContext` (5편 완료)               |
+| **[`2.Rag/`](2.Rag/)**                             | 7~11주 | 25~44차시 | 자료의 한계 → Docker·DB·서버이론(`DbGate`) → SQL 기초 → `psycopg` 연동 → `pgvector` 심화 → 워드 임베딩 → `pymupdf` PDF 읽기 → 정규표현식(`re`) → RAG 챗봇 | `1.자료가 필요한 이유` ~ `9.RAG` (9편 완료)                 |
+| **[`3.LLM 심화/`](<3.LLM%20%EC%8B%AC%ED%99%94/>)** | 12~16주 | 45~64차시 | `pydantic-graph` 워크플로우 · `pydantic-evals` 자동 채점 · `Graph&Eval` 융합 *(필수)* + 선택 과정(LLM 서버 · 로봇 조작 · 애플리케이션 만들기)                     | `1.Graph` ~ `3.Graph&Eval` *(필수, 3편 완료)* + 선택 과정 |
 
 ---
 
@@ -104,15 +104,11 @@
   - 조건 분기(`g.decision()`, `g.match(..., matches=...)`), 반복 루프(라면 끓이기 2중 루프), Gemini AI 자가 검수 루프(최대 3회 재작성) 및 합격/불합격 미니 미션
 - **`2.Eval/2.Eval.ipynb`** *(필수 · 완료)* — `pydantic-evals`로 AI 답변 자동 시험 및 채점하기
   - `Case` · `Dataset` 시험지 구성, `await dataset.evaluate()` · `report.print()` · `report.averages().assertions` 정답률 추출
-  - 내장 채점관 4총사(`EqualsExpected`, `Contains`, `IsInstance`, `MaxDuration`), 커스텀 `Evaluator[입력, 출력]` 상속, `LLMJudge` AI 채점관 실전 및 금지어 검사 미니 미션
+  - 내장 채점관 핵심 2종(`EqualsExpected`, `Contains`), 커스텀 `Evaluator[입력, 출력]` 상속, `LLMJudge` AI 채점관 실전 및 금지어 검사 미니 미션
 - **`3.Graph&Eval/3.Graph&Eval.ipynb`** *(필수 · 완료)* — `Graph` + `Eval` 융합으로 검수 루프 단순화
   - `reviewer` LLM을 제거하고 `review` 노드 안에서 `pydantic-evals` 커스텀 채점관(`NotTooLong`, `IsPolite` · `report.averages().assertions`)으로 0원·초고속 자가 검수 루프 완성
-- **선택 응용 트랙 *(향후 확장)***
-  - **LLM 서버 만들기**: 에이전트·RAG를 API 서버로 띄워 외부 서비스와 연동하기
-  - **LLM 로봇 조작하기**: `@agent.tool`과 워크플로우로 로봇·하드웨어 제어하기
-  - **LLM 애플리케이션 만들기**: 실제 사용자가 쓸 수 있는 챗봇·도구 앱 완성하기
 
----
+
 
 ## 저장소 폴더 구조
 

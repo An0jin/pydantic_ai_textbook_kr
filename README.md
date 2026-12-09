@@ -38,7 +38,7 @@
 |    순서    | 노트북 / 트랙                                                                                          | 핵심 내용                                                                                                                                      |
 | :---------: | :----------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
 | **1 (필수)** | [`1.Graph.ipynb`](<3.LLM%20%EC%8B%AC%ED%99%94/1.Graph/1.Graph.ipynb>) | `GraphBuilder`, `@g.step`, `graph.render()`, `input_type`/`output_type`, `state_type` vs `deps_type`, `g.decision()` 조건 분기, 라면 끓이기 루프, AI 자가 검수 루프 |
-| **2 (필수)** | [`2.Eval.ipynb`](<3.LLM%20%EC%8B%AC%ED%99%94/2.Eval/2.Eval.ipynb>) | `Case` · `Dataset` 시험지 구성, `await dataset.evaluate()` · `report.print()` · `report.averages().assertions`, 내장 채점관 4총사, 커스텀 `Evaluator`, `LLMJudge` 자동 채점 |
+| **2 (필수)** | [`2.Eval.ipynb`](<3.LLM%20%EC%8B%AC%ED%99%94/2.Eval/2.Eval.ipynb>) | `Case` · `Dataset` 시험지 구성, `await dataset.evaluate()` · `report.print()` · `report.averages().assertions`, 내장 채점관(`EqualsExpected` · `Contains`), 커스텀 `Evaluator`, `LLMJudge` 자동 채점 |
 | **3 (필수)** | [`3.Graph&Eval.ipynb`](<3.LLM%20%EC%8B%AC%ED%99%94/3.Graph%26Eval/3.Graph%26Eval.ipynb>) | `Graph` + `Eval` 융합 — `reviewer` LLM 없이 `Eval` 커스텀 채점관(`NotTooLong`, `IsPolite`)으로 `review` 노드를 0원·초고속 검수 루프로 단순화 |
 | **선택 과정** | *(향후 확장)* LLM 서버 · 로봇 조작 · 애플리케이션 만들기 | 학습자 관심 분야에 따라 **LLM 서버 만들기**, **LLM 로봇 조작하기**, **LLM 애플리케이션 만들기** 중 선택하여 실전 응용 |
 
