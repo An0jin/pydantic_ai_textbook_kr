@@ -1,4 +1,4 @@
-# [교재 목차 & 커리큘럼] Pydantic · Pydantic AI · pgvector RAG · Graph
+# [교재 목차 & 커리큘럼] Pydantic · Pydantic AI · pgvector RAG · Graph · Evals
 
 > **문제 중심(PBL) 순서로 배우는 실전 AI 챗봇 개발 (Jupyter Notebook 기반)**
 
@@ -7,7 +7,7 @@
 - **실습 환경**: **Jupyter Notebook** (VS Code Jupyter 또는 JupyterLab) + Python 3.10+ + **PostgreSQL (`pgvector` 확장)** + **DbGate**
   - DB 실행은 `docker-compose.yml`(`pgvector/pgvector:pg17`) 기반 컨테이너 실행
 - **사용 모델**: Google Gemini API (**`gemini-3.1-flash-lite`**, 임베딩 **`gemini-embedding-001` / `gemini-embedding-2`**)
-- **수업 목표**: AI 에이전트(`pydantic-ai`), 데이터 검증(`pydantic`), 문서 검색(`PostgreSQL + pgvector`), 워크플로우(`pydantic-graph`)를 단계별 실습으로 익혀 **정확하고 체계적인 AI 챗봇**을 구현한다.
+- **수업 목표**: AI 에이전트(`pydantic-ai`), 데이터 검증(`pydantic`), 문서 검색(`PostgreSQL + pgvector`), 워크플로우(`pydantic-graph`), 자동 평가(`pydantic-evals`)를 단계별 실습으로 익혀 **정확하고 검증된 AI 챗봇**을 구현한다.
 
 ---
 
@@ -28,7 +28,7 @@
 | :--- | :---: | :---: | :--- | :--- |
 | **[`1.Pydantic/`](1.Pydantic/)** | 1~6주 | 1~24차시 | 모듈 5가지, LLM 기초, OOP, `BaseModel`·`Field`·`Validator`, `output_type`, `tool` & `RunContext` | `1.LLM 기초` ~ `5.Tool&RunContext` (5편 완료) |
 | **[`2.Rag/`](2.Rag/)** | 7~11주 | 25~44차시 | 자료의 한계 → Docker·DB·서버이론(`DbGate`) → SQL 기초 → `psycopg` 연동 → `pgvector` 심화 → 워드 임베딩 → `pymupdf` PDF 읽기 → 정규표현식(`re`) → RAG 챗봇 | `1.자료가 필요한 이유` ~ `9.RAG` (9편 완료) |
-| **[`3.LLM 심화/`](<3.LLM%20%EC%8B%AC%ED%99%94/>)** | 12~16주 | 45~64차시 | `pydantic-graph` 워크플로우(`GraphBuilder`, `state_type` vs `deps_type`, 조건 분기, 반복 루프, AI 자가 검수 루프) & `pydantic-evals` *(향후 계획)* | `1.Graph` 완료 (`2.Eval` 향후 계획) |
+| **[`3.LLM 심화/`](<3.LLM%20%EC%8B%AC%ED%99%94/>)** | 12~16주 | 45~64차시 | `pydantic-graph` 워크플로우 & `pydantic-evals` 자동 채점 *(필수)* + 선택 과정(LLM 서버 · 로봇 조작 · 애플리케이션 만들기) | `1.Graph` ~ `2.Eval` *(필수, 2편 완료)* + 선택 과정 |
 
 ---
 
@@ -38,7 +38,7 @@
 
 - **`1.LLM 기초/1.LLM 기초.ipynb`** *(완료)* — 모듈, 라이브러리 & 첫 번째 AI 에이전트
   - 모듈 불러오기 5가지(`import`, `import as`, `from import`, `from import as`, `from import *` + 이름 충돌 주의)
-  - 표준 vs 외부 라이브러리(`%pip install`), `.env` API 키 관리(`python-dotenv`)
+  - 표준 vs 외부 라이브러리(`%pip install`), `.env` API 키 관리(`python-dotenv`), 동기 vs 비동기(`async def`, `await`)
   - `Provider → Model → Agent` (`gemini-3.1-flash-lite`), 지원 모델명 조회(`GoogleModelName`), 멀티턴 대화(`message_history`), 이미지 이해(`BinaryContent`), `WebSearch`, `@agent.tool_plain` 미니 게임 조작, 문자열 출력의 한계 체험
 - **`2.OOP기초/2.OOP기초.ipynb`** *(완료)* — 클래스, 상속 & 일반 클래스의 한계
   - `class`, `__init__`, `self`, 메서드 기본 (`Human`)
@@ -96,14 +96,19 @@
 
 ---
 
-### 3. [`3.LLM 심화/`](<3.LLM%20%EC%8B%AC%ED%99%94/>) — 워크플로우 제어(`pydantic-graph`) (12~16주 / 20차시)
+### 3. [`3.LLM 심화/`](<3.LLM%20%EC%8B%AC%ED%99%94/>) — 워크플로우(`pydantic-graph`) · 자동 채점(`pydantic-evals`) & 실전 응용 (12~16주 / 20차시)
 
-- **`1.Graph/1.Graph.ipynb`** *(완료)* — `pydantic-graph` 기초부터 AI 자가 검수 루프까지
+- **`1.Graph/1.Graph.ipynb`** *(필수 · 완료)* — `pydantic-graph` 기초부터 AI 자가 검수 루프까지
   - 그래프 기초(`GraphBuilder`, `@g.step`, `g.edge_from().to()`, `start_node`, `end_node`, `graph.render()` Mermaid 출력)
   - 입출력이 있는 그래프(`input_type`, `output_type`, `ctx.inputs`) & `StepContext[State, Deps, Inputs]` (`state_type` vs `deps_type` 비교)
   - 조건 분기(`g.decision()`, `g.match(..., matches=...)`), 반복 루프(라면 끓이기 2중 루프), Gemini AI 자가 검수 루프(최대 3회 재작성) 및 합격/불합격 미니 미션
-- **`Eval` (`pydantic-evals`)** *(향후 계획)* — 에이전트 단위 테스트 및 자동 채점
-  - `TestModel` · `agent.override()` 단위 테스트, `Case` · `Dataset` 시험지, 내장/커스텀 `Evaluator` 및 `LLMJudge` 자동 채점
+- **`2.Eval/2.Eval.ipynb`** *(필수 · 완료)* — `pydantic-evals`로 AI 답변 자동 시험 및 채점하기
+  - `Case` · `Dataset` 시험지 구성, `await dataset.evaluate()` · `report.print()` 성적표 출력
+  - 내장 채점관 4총사(`EqualsExpected`, `Contains`, `IsInstance`, `MaxDuration`), 커스텀 `Evaluator` 상속, `LLMJudge` AI 채점관 실전 및 금지어 검사 미니 미션
+- **선택 응용 트랙 *(향후 확장)***
+  - **LLM 서버 만들기**: 에이전트·RAG를 API 서버로 띄워 외부 서비스와 연동하기
+  - **LLM 로봇 조작하기**: `@agent.tool`과 워크플로우로 로봇·하드웨어 제어하기
+  - **LLM 애플리케이션 만들기**: 실제 사용자가 쓸 수 있는 챗봇·도구 앱 완성하기
 
 ---
 
@@ -117,5 +122,5 @@ pydantic_ai_textbook_kr/
 ├── .gitignore                   # .ipynb, .md, 공개 .pdf, docker-compose.yml 등만 추적 (기출 PDF 제외)
 ├── 1.Pydantic/                  # 1단원 완료 (1.LLM 기초 ~ 5.Tool&RunContext)
 ├── 2.Rag/                       # 2단원 완료 (1.자료가 필요한 이유 ~ 9.RAG)
-└── 3.LLM 심화/                  # 3단원 (1.Graph 완료, Eval 향후 계획)
+└── 3.LLM 심화/                  # 3단원 (1.Graph ~ 2.Eval 필수 완료 + 서버·로봇·앱 선택 과정)
 ```

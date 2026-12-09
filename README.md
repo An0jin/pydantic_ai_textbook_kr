@@ -13,7 +13,7 @@
 
 |    순서    | 노트북                                                                                          | 핵심 내용                                                                                                                                                                    |
 | :---------: | :---------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1** | [`1.LLM 기초.ipynb`](<1.Pydantic/1.LLM%20%EA%B8%B0%EC%B4%88/1.LLM%20%EA%B8%B0%EC%B4%88.ipynb>) | 모듈 불러오기 5가지, 라이브러리 설치, Gemini API (`Provider → Model → Agent`), 지원 모델명 확인, 멀티턴 대화, 이미지 이해, `WebSearch`, `@tool_plain`                |
+| **1** | [`1.LLM 기초.ipynb`](<1.Pydantic/1.LLM%20%EA%B8%B0%EC%B4%88/1.LLM%20%EA%B8%B0%EC%B4%88.ipynb>) | 모듈 불러오기 5가지, 라이브러리 설치, 동기 vs 비동기(`async`/`await`), Gemini API (`Provider → Model → Agent`), 지원 모델명 확인, 멀티턴 대화, 이미지 이해, `WebSearch`, `@tool_plain` |
 | **2** | [`2.OOP기초.ipynb`](1.Pydantic/2.OOP%EA%B8%B0%EC%B4%88/2.OOP%EA%B8%B0%EC%B4%88.ipynb)                                  | 클래스(`class`, `__init__`, `self`), 상속(`super`), 오버라이딩, 다형성, `isinstance`, 추상 클래스(`ABC`), 일반 클래스의 한계                                     |
 | **3** | [`3.Pydantic이란.ipynb`](1.Pydantic/3.Pydantic%EC%9D%B4%EB%9E%80/3.Pydantic%EC%9D%B4%EB%9E%80.ipynb)                    | `dict` vs `class` vs `BaseModel`, `Field` 범위·길이 제한, `typing`(`Literal`, `List[str]`), `@field_validator` & `@model_validator`(`before`/`after`) |
 | **4** | [`4.output.ipynb`](1.Pydantic/4.output/4.output.ipynb)                                                  | `output_type`, `Field(description=...)`, 4지선다 퀴즈 생성기, `Union` 분기(`CharacterInfo \| NotFound`), `@agent.output_validator` & `ModelRetry`                 |
@@ -33,12 +33,13 @@
 | **8** | [`8.정규표현식.ipynb`](2.Rag/8.%EC%A0%95%EA%B7%9C%ED%91%9C%ED%98%84%EC%8B%9D/8.%EC%A0%95%EA%B7%9C%ED%91%9C%ED%98%84%EC%8B%9D.ipynb)                                                                                                                            | 파이썬 `re` 필수 기호 11개(`\d`, `\s`, `+`, `{x}`, `{x,y}`, `.`, `\.`, `^`, `$`, `\|`, `[a-z]`), `(...)` 캡처 그룹, `re.findall()` · `re.sub()` · `re.split()`, AI 활용 팁    |
 | **9** | [`9.RAG.ipynb`](2.Rag/9.RAG/9.RAG.ipynb)                                                                                                                                                                        | 신재생에너지발전설비산업기사 기출 80문항 `pymupdf`+`re` 파싱 → `pgvector`(`Vector`) 적재 → `RagDeps(BaseModel)` · `ExamAnswer(output_type)` · `@rag_agent.tool` RAG 챗봇 완성 |
 
-### 3. [`3.LLM 심화/`](<3.LLM%20%EC%8B%AC%ED%99%94/>) — 워크플로우 제어(`pydantic-graph`)
+### 3. [`3.LLM 심화/`](<3.LLM%20%EC%8B%AC%ED%99%94/>) — 워크플로우(`pydantic-graph`) · 자동 채점(`pydantic-evals`) & 실전 응용
 
-|    순서    | 노트북                                                                                               | 핵심 내용                                                                                                                                      |
-| :---------: | :--------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1** | [`1.Graph.ipynb`](<3.LLM%20%EC%8B%AC%ED%99%94/1.Graph/1.Graph.ipynb>) | `GraphBuilder`, `@g.step`, `graph.render()`, `input_type`/`output_type`, `state_type` vs `deps_type`, `g.decision()` 조건 분기, 라면 끓이기 루프, AI 자가 검수 루프 |
-| **2** | *(향후 계획)* `Eval` (`pydantic-evals`) | `TestModel` 단위 테스트, `Case` · `Dataset` 시험지 구성, 내장/커스텀 `Evaluator`, `LLMJudge` 자동 채점 |
+|    순서    | 노트북 / 트랙                                                                                          | 핵심 내용                                                                                                                                      |
+| :---------: | :----------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1 (필수)** | [`1.Graph.ipynb`](<3.LLM%20%EC%8B%AC%ED%99%94/1.Graph/1.Graph.ipynb>) | `GraphBuilder`, `@g.step`, `graph.render()`, `input_type`/`output_type`, `state_type` vs `deps_type`, `g.decision()` 조건 분기, 라면 끓이기 루프, AI 자가 검수 루프 |
+| **2 (필수)** | [`2.Eval.ipynb`](<3.LLM%20%EC%8B%AC%ED%99%94/2.Eval/2.Eval.ipynb>) | `Case` · `Dataset` 시험지 구성, `await dataset.evaluate()` · `report.print()`, 내장 채점관 4총사, 커스텀 `Evaluator`, `LLMJudge` 자동 채점 |
+| **선택 과정** | *(향후 확장)* LLM 서버 · 로봇 조작 · 애플리케이션 만들기 | 학습자 관심 분야에 따라 **LLM 서버 만들기**, **LLM 로봇 조작하기**, **LLM 애플리케이션 만들기** 중 선택하여 실전 응용 |
 
 ---
 
