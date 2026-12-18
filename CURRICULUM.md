@@ -78,7 +78,7 @@
   - f-string SQL 조합의 위험성(**SQL Injection** `SELECT`·`DELETE` 해킹 체험) → **`?` 바인드 변수(튜플 전달)** 로 안전하게 방어하기
 - **`5.SQL 심화/5.SQL 심화.ipynb`** *(완료)* — `sqlite-vec` 익스텐션 · 거리 함수 3총사 & 파이썬 연동
   - `LIKE` 글자 검색의 한계 → `sqlite_vec.load(conn)` 확장팩 장착 및 `BLOB` (`serialize_float32`) 벡터 저장
-  - 3칸 미니 좌표 테이블(`foods`)로 거리 함수 3총사 **`vec_distance_L2`**(직선 거리) · **`vec_distance_cosine`**(코사인 비율 거리) · **`vec_distance_L1`**(격자 거리) 비교, 코사인 거리를 AI 검색에서 1순위로 쓰는 이유, `WHERE` 필터 결합
+  - 2칸 미니 좌표 테이블(`foods`, 2D 평면 그래프 시각화)로 거리 함수 3총사 **`vec_distance_L2`**(직선 거리) · **`vec_distance_cosine`**(코사인 각도 거리) · **`vec_distance_L1`**(격자 거리) 비교, 코사인 거리를 AI 검색에서 1순위로 쓰는 이유, `WHERE` 필터 결합
   - 종합 실습 미션(`math_vectors`)으로 비슷한 성향의 수학 복습 문제 추천받기
 - **`6.워드 임베딩/6.워드 임베딩.ipynb`** *(완료)* — 글자를 숫자 좌표(벡터)로 자동 변환하기
   - `GoogleProvider → GoogleEmbeddingModel → Embedder` 3단계 조립, 기본 `3072`차원 확인 및 `EmbeddingSettings(dimensions=768)` 조절
