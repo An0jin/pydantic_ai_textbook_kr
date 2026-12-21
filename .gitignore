@@ -19,6 +19,7 @@ __pycache__/
 !**/*.md
 !**/*.ipynb
 !**/*.jpg
+!**/docker-compose.yml
 !.gitignore
 !.env.example
 
